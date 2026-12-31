@@ -12,4 +12,4 @@ Use Node.js 20 or newer. Run `node test.js` and `node find-test.js` from the rep
 
 ## Hosting
 
-Serve only the dist directory. Access control is provided by the hosting platform. Restrict access to the owner before deployment. The app keeps progress in memory until reload.
+Serve only the dist directory. Vercel serves this directory as a public static site. The app keeps progress in memory until reload.

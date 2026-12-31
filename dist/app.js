@@ -1,7 +1,6 @@
 const paths=['M3 4h18v16H3zM3 9h18M9 9v11','M4 6h5l3 3 3-3h5M12 9v10M4 16h4v5H4zM16 16h4v5h-4zM12 13H6v3m6-3h6v3','M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14','M8 4H4v17h16V4h-4M8 2h8v5H8zM8 14l3 3 5-6','M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3','M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M9 9a3 3 0 1 1 4 3q-1 1-1 2M12 17h.01','M5 6a9 9 0 1 1-1 10M4 2v6h6','M4 16L17 3l4 4-13 13-5 1zM14 6l4 4','M5 5l14 14M5 19L19 5','M5 4l14 8-14 8z','M12 4v16M4 12h16','M4 18l8-4 8 4-8 4zM4 12l8-4 8 4M12 8V3']
 const icon=i=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="'+paths[i]+'"/></svg>'
 const $=s=>document.querySelector(s),out=$('#content'),dlg=$('dialog')
-$('#private').insertAdjacentHTML('afterbegin',icon(4))
 $('#guide').insertAdjacentHTML('afterbegin',icon(5))
 const names=['Origin','Manufacturer','Color','Decade','Type'],dom=[['Japan','USA'],['Honda','Toyota','Chrysler'],['Blue','Green','Red','White'],['1980','1970','1990'],['Economy','Sports']]
 const make=(a,b,c,d,e,y)=>[[a,b,c,d,e].map((v,i)=>dom[i][v]),!!y]
