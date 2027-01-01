@@ -64,9 +64,9 @@ function findPage(){
  <article aria-live=polite><div class=line><h2>Specific hypothesis</h2><span class=badge>${fs} / ${fr.length}</span></div>
  ${r?`<div class="line prompt"><b>Example ${fs}</b>${label(r[1])}</div><p>${r[0].join(' · ')}</p><h3 class=prompt>Before this example</h3>${cells(t[fs-1].h)}`:''}
  <h3 class="prompt blue">S${fs?' after example '+fs:' at initialization'}</h3>${cells(cur.h,cur.changed)}
- <p class=prompt>${cur.why}</p><div class=legend><b>? Any value</b><b>Ø No value</b><span>Blue marks a change</span></div>
+ <p class=prompt>${cur.why}</p>${fs?lessonLink():""}<div class=legend><b>? Any value</b><b>Ø No value</b><span>Blue marks a change</span></div>
  ${fs&&fs===fr.length?`<div class=note><b>Final S</b> ${fmt(cur.h)}<p>${meaning(cur.h)}</p><button class=blue onclick="navigate(true,3)">Try exam mode</button></div>`:''}</article></div>
- <div class=controls><button class=plain onclick="jump(0)">${icon(6)} Reset</button><b>Step ${fs} of ${fr.length}</b><div class=progress>${fr.map((_,i)=>'<i class="'+(i<fs?'done':'')+'"></i>').join('')}</div><div class=actions><button onclick="jump(fs-1)" ${fs?'':'disabled'}>Previous</button><button class=primary onclick="jump(fs+1)" ${fs===fr.length?'disabled':''}>${fs===fr.length&&fs?'Complete':'Next step'}</button></div></div>`
+ <div class=controls><button class=plain onclick="jump(0)">${icon(6)} Reset</button><b>Step ${fs} of ${fr.length}</b><div class=progress>${fr.map((_,i)=>'<i class="'+(i<fs?'done':'')+'"></i>').join('')}</div><div class=actions><button onclick="jump(fs-1)" ${fs?'':'disabled'}>Previous</button><button class=primary onclick="jump(fs+1)" ${fs===fr.length?'disabled':''}>${fs===fr.length&&fs?'Complete':'Next step'}</button></div></div>${fs?fullLesson(fr,t,fs,true):""}`
  const selected=$('.chosen')
  if(selected)$('.scroll').scrollTop=selected.offsetTop-$('.scroll').offsetTop-120
 }
@@ -88,7 +88,7 @@ function findWorked(){
  ${hiring.map(([x,y],j)=>'<code>'+(j+1)+'. '+fmt(x)+' · '+(y?'Yes':'No')+'</code>').join('')}
  <div class=actions><button class=blue onclick="loadHiring(0)">Open in simulator</button><button class=primary onclick="loadHiring(3)">Start exam</button></div>
  <details class=note><summary>Step-by-step solution</summary>
- ${findTrace(hiring).map((t,j)=>'<div class=worked><b>'+(j?'Example '+j+' · '+fmt(hiring[j-1][0])+(hiring[j-1][1]?' (+)':' (−)'):'Initialize')+'</b><p>'+t.why+'</p><code>S'+j+' = '+fmt(t.h)+'</code></div>').join('')}
+ ${findTrace(hiring).map((t,j,all)=>'<div class=worked><b>'+(j?'Example '+j+' · '+fmt(hiring[j-1][0])+(hiring[j-1][1]?' (+)':' (−)'):'Initialize')+'</b><p>'+t.why+'</p>'+(j?reviewLesson(hiring,all,j,true):'')+'<code>S'+j+' = '+fmt(t.h)+'</code></div>').join('')}
  <p><b>Conclusion</b> · All three positive rows have Masters and Python in common. Experience and interview rating vary. The learned rule matches any experience and interview rating when degree is Masters and language is Python.</p></details></article>
  <article class=copy><b class=eyebrow>BAI503 · PREVIOUS-YEAR QUESTION · Q1(b) · 5 MARKS</b><h2>Analyse the limitations of FIND-S in identifying the correct hypothesis.</h2>
  <details class=note><summary>Worked answer</summary><ol>
@@ -138,7 +138,7 @@ function findExam(){
  const opts=['Ø','?',...choices[j]]
  return `<label>${v}<select aria-label="S ${v}" class="${checked&&bad.includes(j)?'wrong':''}" ${ok?'disabled':''} onchange="fe.a[${j}]=this.selectedOptions[0].text;fe.checked=false;render()">${options(opts,opts.indexOf(a[j]))}</select></label>`
  }).join('')}</div></div>
- <div id=feedback aria-live=polite>${checked?`<div class="notice ${ok?'pos':'neg'}"><b>${ok?'Correct.':'Review example '+n+'.'}</b>${bad.map(j=>'<p>'+fields[j]+' should be <b>'+t[n].h[j]+'</b> instead of '+a[j]+'.</p>').join('')}</div><p class=prompt>${t[n].why}</p>`:tried?'<p>Retry reference · '+fmt(t[n].h)+'</p>':''}</div>
+ <div id=feedback aria-live=polite>${checked?`<div class="notice ${ok?'pos':'neg'}"><b>${ok?'Correct.':'Review example '+n+'.'}</b>${bad.map(j=>'<p>'+fields[j]+' should be <b>'+t[n].h[j]+'</b> instead of '+a[j]+'.</p>').join('')}</div><p class=prompt>${t[n].why}</p>${reviewLesson(fr,t,n,true)}`:tried?'<p>Retry reference · '+fmt(t[n].h)+'</p>':''}</div>
  <button class="primary check" onclick="${ok?'fnext()':'fcheck()'}">${ok?(n===fr.length?'View score':'Next example'):tried?'Check again':'Check answer'}</button></article></div>`
 }
 if(typeof window!=='undefined'){window.addEventListener('hashchange',route);route()}

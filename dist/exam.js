@@ -81,6 +81,6 @@ function exam(){
  ${ok||a.empty?'':'<button class=blue onclick="run.a.g.push(wildcardRule());updateExam()">+ Add G rule</button>'}</div>
  ${!f&&r.last?'<details open class=note><summary>Reference for your retry</summary><p>S · '+(target.g.length?fmt(target.s):'∅')+'</p><p>G · '+(rules(target.g)||'∅')+'</p></details>':''}
  <div id=feedback aria-live=polite>${f?`<div class="notice ${ok?'pos':'neg'}"><b>${ok?'Both boundaries are correct.':'Check example '+n+' again.'}</b>
- ${ok?'':fix()||[f.s?'':'S · '+f.fixes.map(j=>names[j]+' should be '+(target.s?.[j]||'Ø')).join(', ')+'.',f.extra.length?'G · Remove or change rule '+f.extra.join(', ')+'.':'',f.missing.length?'G · Missing '+rules(f.missing):''].filter(Boolean).map(m=>'<p>'+m+'</p>').join('')}</div><div class=note>${explain(target)}</div>`:''}</div>
+ ${ok?'':fix()||[f.s?'':'S · '+f.fixes.map(j=>names[j]+' should be '+(target.s?.[j]||'Ø')).join(', ')+'.',f.extra.length?'G · Remove or change rule '+f.extra.join(', ')+'.':'',f.missing.length?'G · Missing '+rules(f.missing):''].filter(Boolean).map(m=>'<p>'+m+'</p>').join('')}</div><div class=note>${explain(target)}${reviewLesson(data,r.states,n)}</div>`:''}</div>
  <button class="primary check" onclick="${ok?'advance()':'submitExam()'}">${ok?(n===total?'View score':'Next example'):r.attempts?'Check again':'Check answer'}</button></article></div>`
 }

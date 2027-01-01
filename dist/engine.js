@@ -20,7 +20,7 @@ function trace(dom,rows){
  const prior=g,next=[],removed=g.filter(h=>covers(h,x)).length
  for(const h of g){
  if(!covers(h,x)){next.push(h);continue}
- h.forEach((a,i)=>{if(a==='?')for(const v of dom[i])if(v!==x[i]&&(!s||s[i]===v))next.push(h.with(i,v))})
+ next.push(...specializations(dom,h,x,s))
  }
  const unique=[...new Map(next.map(h=>[JSON.stringify(h),h])).values()]
  g=unique.filter(h=>!unique.some(k=>k!==h&&covers(k,h)))
@@ -35,3 +35,12 @@ function trace(dom,rows){
  return states
 }
 if(typeof module!=='undefined')module.exports=trace
+
+function specializations(dom,h,x,s){
+ const next=[]
+ h.forEach((a,i)=>{
+  if(a!=='?')return
+  for(const v of dom[i])if(v!==x[i]&&(!s||s[i]===v))next.push(h.with(i,v))
+ })
+ return next
+}
